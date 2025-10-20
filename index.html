@@ -410,31 +410,37 @@
 
             let probabilityText = '';
             let matchDescription = '';
+            let caseText = '';
 
             switch (matchCount) {
                 case 3:
-                    probabilityText = '12.5%'; // 1/8
+                    probabilityText = '상위 12.5%';
+                    caseText = '(전체 64 관계 유형 중 8개)';
                     matchDescription = '세 가지 결이 모두 일치하는, 기적과도 같은 만남입니다.';
                     break;
                 case 2:
-                    probabilityText = '37.5%'; // 3/8
+                    probabilityText = '37.5%';
+                    caseText = '(전체 64 관계 유형 중 24개)';
                     matchDescription = '두 가지 결이 일치하는, 매우 특별한 인연입니다.';
                     break;
                 case 1:
-                    probabilityText = '37.5%'; // 3/8
+                    probabilityText = '37.5%';
+                    caseText = '(전체 64 관계 유형 중 24개)';
                     matchDescription = '하나의 결이 일치하며, 서로를 알아갈 잠재력이 충분합니다.';
                     break;
                 case 0:
-                    probabilityText = '12.5%'; // 1/8
-                    matchDescription = '서로 다른 매력으로, 새로운 세계를 발견할 수 있는 조합입니다.';
+                    probabilityText = '상위 12.5%';
+                    caseText = '(전체 64 관계 유형 중 8개)';
+                    matchDescription = '서로 다른 매력으로, 새로운 세계를 발견할 수 있는 희귀한 조합입니다.';
                     break;
             }
 
             const relationshipRarityHTML = `
                 <div class="mt-6 border-t pt-4 profile-item" style="animation-delay: 1s;">
-                    <p class="text-sm font-semibold text-gray-600">우리가 만날 확률</p>
+                    <p class="text-sm font-semibold text-gray-600">관계 조합 희귀도</p>
                     <p class="text-2xl font-bold text-indigo-600">${probabilityText}</p>
-                    <p class="text-sm text-gray-700 italic">"${matchCount}개의 결이 일치: ${matchDescription}"</p>
+                    <p class="text-xs text-gray-500">${caseText}</p>
+                    <p class="text-sm text-gray-700 italic mt-2">"${matchDescription}"</p>
                 </div>
             `;
             document.getElementById('relationship-rarity-container').innerHTML = relationshipRarityHTML;
