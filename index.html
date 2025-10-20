@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오감 & 마음의 결 프로필</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%);
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .answer-btn {
+            transition: all 0.2s ease-in-out;
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .answer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        .final-gauge {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            transition: background 1s ease-in-out;
+        }
+        .result-item, .profile-item {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 gradient-bg">
+
+    <div id="app-container" class="w-full max-w-lg mx-auto">
+        
+        <!-- Start Section -->
+        <div id="start-section" class="card p-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-800">나와 상대방의 모든 것</h1>
+            <p class="text-gray-600 mt-4 leading-relaxed">삼중뇌 이론으로 분석하는 '마음의 결'과<br>오감으로 표현되는 '나의 모습'을<br>한 번에 알아보세요.</p>
+            <button id="start-btn" class="mt-8 bg-white text-green-600 font-bold py-3 px-8 rounded-full hover:bg-green-600 hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl text-lg">
+                분석 시작하기
+            </button>
+        </div>
+
+        <!-- Questionnaire Section -->
+        <div id="questionnaire-section" class="card p-6 md:p-8 hidden">
+            <h2 id="questionnaire-title" class="text-2xl font-bold text-gray-800 mb-6 text-center"></h2>
+            <div class="mb-6">
+                <div class="w-full bg-white/50 rounded-full h-2.5">
+                    <div id="question-progress-bar" class="h-2.5 rounded-full progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <div id="question-container">
+                <p id="question-text" class="text-xl font-medium text-gray-800 text-center h-24 flex items-center justify-center"></p>
+                <div id="answers-container" class="mt-8 space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="hidden">
+            <!-- Individual Profiles -->
+            <div class="card p-8 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">두 분의 프로필</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div id="user1-profile"></div>
+                    <div id="user2-profile"></div>
+                </div>
+            </div>
+            
+            <!-- Comparison -->
+            <div class="card p-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800">마음의 결 비교 분석</h2>
+                    <p class="text-gray-500 mt-1">서로의 연결고리를 확인해보세요.</p>
+                </div>
+                <div id="results-details" class="space-y-6"></div>
+                 <div class="mt-10 text-center">
+                    <h3 class="text-xl font-bold text-gray-800">최종 '마음의 결'</h3>
+                    <div class="flex justify-center my-4">
+                        <div id="final-gauge-container" class="final-gauge">
+                             <span id="final-score-text" class="text-3xl font-bold text-white" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.3);"></span>
+                        </div>
+                    </div>
+                    <p id="final-summary-text" class="text-gray-600 leading-relaxed"></p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button id="restart-btn" class="mt-6 bg-white text-green-600 font-bold py-2 px-6 rounded-full hover:bg-green-600 hover:text-white transition-all duration-300 shadow-lg">
+                    다시 분석하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // Triune Brain Questions
+            { type: 'triune', category: '🔥 본능의 결', text: '당신에게 더 기분 좋은 휴일은 어떤 모습인가요?', answers: [{ text: '정해진 계획 없이, 집에서 편안하게 함께 뒹굴거리는 하루 🛋️', type: 'A' }, { text: '아침부터 맛집과 카페를 찾아다니는, 활기차고 새로운 하루 🏃‍♀️', type: 'B' }] },
+            { type: 'triune', category: '🔥 본능의 결', text: '연인과의 스킨십에서 더 중요하게 생각하는 것은 무엇인가요?', answers: [{ text: '일상 속에서 툭 건네는 편안한 접촉 🥰', type: 'A' }, { text: '분위기 있는 특별한 날, 깊이 집중하는 순간 ✨', type: 'B' }] },
+            { type: 'triune', category: '🔥 본능의 결', text: '다툼 후, 당신의 마음이 더 빨리 풀리는 순간은 언제인가요?', answers: [{ text: '말없이 옆에 다가와 등을 토닥여주거나 손을 잡아줄 때 🤝', type: 'A' }, { text: '무엇을 잘못했는지 차분하게 설명하고 논리적으로 사과할 때 📝', type: 'B' }] },
+            { type: 'triune', category: '❤️ 공감의 결', text: '힘든 하루를 보낸 당신에게 연인이 해주었으면 하는 행동은?', answers: [{ text: '"힘들었겠다"라며 내 감정을 온전히 들어주는 것 👂', type: 'A' }, { text: '기운 낼 수 있도록 맛있는 음식을 사주거나 재밌는 영화를 보여주는 것 🎬', type: 'B' }] },
+            { type: 'triune', category: '❤️ 공감의 결', text: '당신이 생각하는 이상적인 \'대화\'는 어떤 모습인가요?', answers: [{ text: '서로의 사소한 감정이나 그날 있었던 일을 공유하는 시간 💬', type: 'A' }, { text: '공통의 관심사에 대해 깊이 파고들거나 새로운 지식을 나누는 시간 📚', type: 'B' }] },
+            { type: 'triune', category: '❤️ 공감의 결', text: '연인에게 서운함을 표현할 때, 당신은 어떻게 행동하나요?', answers: [{ text: '감정이 상한 티를 내거나 표정으로 먼저 보여주며 상대가 알아주길 바란다. 😔', type: 'A' }, { text: '마음을 가다듬고, 내가 왜 서운했는지 차분하게 말로 설명한다.🗣️', type: 'B' }] },
+            { type: 'triune', category: '🧭 지향의 결', text: '두 사람의 미래를 위해 더 중요하다고 생각하는 것은?', answers: [{ text: '각자의 커리어 성장과 목표 달성을 서로 지지해주는 것 🚀', type: 'A' }, { text: '함께 여행하고 추억을 쌓으며 현재의 행복을 만끽하는 것 ✈️', type: 'B' }] },
+            { type: 'triune', category: '🧭 지향의 결', text: '연인과 의견 충돌이 생겼을 때, 선호하는 해결 방식은?', answers: [{ text: '논리적인 근거를 대며 가장 합리적인 해결책을 찾는다. ⚖️', type: 'A' }, { text: '감정을 가라앉히고, 서로 조금씩 양보해서 타협점을 찾는다. 🕊️', type: 'B' }] },
+            { type: 'triune', category: '🧭 지향의 결', text: '당신이 연인을 \'존경\'하게 되는 순간은 언제인가요?', answers: [{ text: '자신의 분야에서 전문성을 보이며 똑똑한 모습을 보여줄 때 👩‍🏫', type: 'A' }, { text: '다른 사람을 배려하고 따뜻한 마음으로 주변을 챙기는 모습을 볼 때 💖', type: 'B' }] },
+            
+            // NEW Abstract Sensory Questions
+            { type: 'sensory', text: "비 오는 날, 창밖을 보며 당신이 하고 싶은 생각은?", answers: [ { text: "따뜻한 차를 마시며 책을 읽고 싶다.", scores: { temperature: 3, texture: 2, scent: 1 } }, { text: "빗소리를 들으며 복잡한 생각들을 정리하고 싶다.", scores: { temperature: -2, color: -2, shape: -1 } }, { text: "상쾌한 공기를 마시며 밖을 걷고 싶다.", scores: { scent: 3, taste: 2, temperature: -1 } } ] },
+            { type: 'sensory', text: "당신이 선물로 받고 싶은 것은 다음 중 무엇에 가깝나요?", answers: [ { text: "푹신한 담요나 향기로운 향초.", scores: { texture: 3, scent: 2, temperature: 2 } }, { text: "최신 IT 기기나 잘 디자인된 만년필.", scores: { texture: -3, shape: -3, color: -2 } }, { text: "직접 만든 요리나 맛집 탐방 티켓.", scores: { taste: 3, color: 3, temperature: 1 } } ] },
+            { type: 'sensory', text: "당신이 머물고 싶은 이상적인 공간은 어떤 곳인가요?", answers: [ { text: "햇살이 잘 드는 창가, 나무 가구가 있는 아늑한 방.", scores: { temperature: 2, scent: -2, texture: 2, color: 1 } }, { text: "도시의 야경이 보이는 세련된 디자인의 모던한 공간.", scores: { color: -3, shape: -2, texture: -1 } }, { text: "바닷소리가 들리고 시원한 바람이 부는 해변의 오두막.", scores: { temperature: -2, scent: 3, taste: 1 } } ] },
+            { type: 'sensory', text: "당신에게 자유 시간이 주어진다면, 어떤 창작 활동을 하고 싶나요?", answers: [ { text: "다양한 색의 물감으로 그림을 그리기.", scores: { color: 3, shape: 2, texture: 1 } }, { text: "점토를 빚어 섬세한 도자기를 만들기.", scores: { texture: -2, shape: -1, color: -1 } }, { text: "새로운 레시피로 달콤한 디저트를 굽기.", scores: { taste: 3, scent: 2, temperature: 2 } } ] },
+            { type: 'sensory', text: "당신의 현재 기분을 음악으로 표현한다면 어떤 장르에 가깝나요?", answers: [ { text: "부드러운 어쿠스틱 발라드나 재즈.", scores: { texture: 3, temperature: 1, color: -1 } }, { text: "강렬한 비트의 일렉트로닉이나 락.", scores: { texture: -3, taste: -2, color: 3 } }, { text: "자연의 소리가 담긴 차분한 앰비언트 음악.", scores: { scent: 2, temperature: -1, shape: 1 } } ] }
+        ];
+        
+        let currentUser = 1; 
+        let currentQuestionIndex = 0;
+        let userData = {};
+
+        const sensoryDescriptors = {
+            temperature: { hot: "뜨거운", warm: "따뜻한", cool: "시원한", cold: "차가운" },
+            color: { vivid: { name: "선명한 빨간색", code: "#ef4444", text: "text-white" }, bright: { name: "활기찬 노란색", code: "#facc15", text: "text-gray-800" }, soft: { name: "부드러운 연두색", code: "#a3e635", text: "text-gray-800" }, calm: { name: "차분한 하늘색", code: "#60a5fa", text: "text-white" }, deep: { name: "깊은 남색", code: "#3b82f6", text: "text-white" }, dark: { name: "고요한 검은색", code: "#1f2937", text: "text-white" } },
+            taste: { sweet: "달콤한", sour: "상큼한", bitter: "쌉쌀한", savory: "짭짤한" },
+            scent: { fresh: "상쾌한 풀향", deep: "묵직한 나무향", sweet: "은은한 꽃향", clean: "깨끗한 비누향" },
+        };
+
+        const startSection = document.getElementById('start-section');
+        const questionnaireSection = document.getElementById('questionnaire-section');
+        const resultSection = document.getElementById('result-section');
+        const startBtn = document.getElementById('start-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const questionnaireTitleEl = document.getElementById('questionnaire-title');
+        const progressBarEl = document.getElementById('question-progress-bar');
+
+        function initializeTest() {
+            currentUser = 1;
+            currentQuestionIndex = 0;
+            userData = {
+                1: { triuneAnswers: { '🔥 본능의 결': [], '❤️ 공감의 결': [], '🧭 지향의 결': [] }, sensoryScores: { temperature: 0, color: 0, texture: 0, taste: 0, scent: 0, shape: 0 } },
+                2: { triuneAnswers: { '🔥 본능의 결': [], '❤️ 공감의 결': [], '🧭 지향의 결': [] }, sensoryScores: { temperature: 0, color: 0, texture: 0, taste: 0, scent: 0, shape: 0 } }
+            };
+            startSection.classList.remove('hidden');
+            questionnaireSection.classList.add('hidden');
+            resultSection.classList.add('hidden');
+        }
+
+        function startTestForCurrentUser() {
+            startSection.classList.add('hidden');
+            questionnaireSection.classList.remove('hidden');
+            const userText = currentUser === 1 ? '첫 번째 분' : '두 번째 분';
+            questionnaireTitleEl.textContent = `${userText}의 프로필 분석`;
+            progressBarEl.className = `h-2.5 rounded-full progress-bar-fill ${currentUser === 1 ? 'bg-green-500' : 'bg-blue-500'}`;
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                if (currentUser === 1) {
+                    currentUser = 2;
+                    currentQuestionIndex = 0;
+                    startTestForCurrentUser();
+                } else {
+                    displayFinalResults();
+                }
+                return;
+            }
+
+            const question = questions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBarEl.style.width = `${progress}%`;
+            document.getElementById('question-text').textContent = question.text;
+            
+            const answersContainer = document.getElementById('answers-container');
+            answersContainer.innerHTML = '';
+            question.answers.forEach(answer => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn w-full text-center p-4 rounded-xl shadow-md';
+                button.textContent = answer.text;
+                button.onclick = () => selectAnswer(question, answer);
+                answersContainer.appendChild(button);
+            });
+        }
+        
+        function selectAnswer(question, answer) {
+            if (question.type === 'triune') {
+                userData[currentUser].triuneAnswers[question.category].push(answer.type);
+            } else { // sensory
+                for (const key in answer.scores) {
+                    userData[currentUser].sensoryScores[key] += answer.scores[key];
+                }
+            }
+            currentQuestionIndex++;
+            displayQuestion();
+        }
+
+        function displayFinalResults() {
+            questionnaireSection.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+            renderIndividualProfiles();
+            renderComparisonResults();
+        }
+
+        function getDescriptor(score, descriptors) {
+            if (score > 2) return descriptors[Object.keys(descriptors)[0]];
+            if (score > 0) return descriptors[Object.keys(descriptors)[1]];
+            if (score > -2) return descriptors[Object.keys(descriptors)[2]];
+            return descriptors[Object.keys(descriptors)[3]];
+        }
+        
+        function getColor(score) {
+            if (score > 2) return sensoryDescriptors.color.vivid;
+            if (score > 1) return sensoryDescriptors.color.bright;
+            if (score > 0) return sensoryDescriptors.color.soft;
+            if (score > -1) return sensoryDescriptors.color.calm;
+            if (score > -2) return sensoryDescriptors.color.deep;
+            return sensoryDescriptors.color.dark;
+        }
+
+        function getShape(textureScore, shapeScore) {
+            if (textureScore <= -2) return "돌멩이";
+            if (textureScore >= 2 && shapeScore >= 2) return "솜사탕";
+            if (textureScore >= 2) return "깃털";
+            if (shapeScore <= -2) return "얼음";
+            if (shapeScore >= 2) return "젤리";
+            return "수정";
+        }
+
+        function getTriuneProfile(answers) {
+            const profile = {};
+            for(const category in answers) {
+                const aCount = answers[category].filter(a => a === 'A').length;
+                const bCount = answers[category].filter(a => a === 'B').length;
+                profile[category] = aCount >= bCount ? 'A' : 'B';
+            }
+            return profile;
+        }
+
+        function renderIndividualProfiles() {
+            const user1ProfileEl = document.getElementById('user1-profile');
+            const user2ProfileEl = document.getElementById('user2-profile');
+            
+            [1, 2].forEach(userNum => {
+                const userProfileEl = userNum === 1 ? user1ProfileEl : user2ProfileEl;
+                const data = userData[userNum];
+                
+                const temp = getDescriptor(data.sensoryScores.temperature, sensoryDescriptors.temperature);
+                const color = getColor(data.sensoryScores.color);
+                const shape = getShape(data.sensoryScores.texture, data.sensoryScores.shape);
+                const sensoryProfileId = `${temp} ${color.name} ${shape}`;
+
+                const triuneProfile = getTriuneProfile(data.triuneAnswers);
+                const triuneProfileText = {
+                    '🔥 본능의 결': triuneProfile['🔥 본능의 결'] === 'A' ? '안정 추구' : '활동 추구',
+                    '❤️ 공감의 결': triuneProfile['❤️ 공감의 결'] === 'A' ? '내면 교감' : '실질 지원',
+                    '🧭 지향의 결': triuneProfile['🧭 지향의 결'] === 'A' ? '미래 계획' : '현재 중심'
+                }
+
+                userProfileEl.innerHTML = `
+                    <div class="profile-item" style="animation-delay: 0.1s;">
+                        <h3 class="text-xl font-bold text-center mb-4 ${userNum === 1 ? 'text-green-700' : 'text-blue-700'}">${userNum === 1 ? '첫 번째 분' : '두 번째 분'} 프로필</h3>
+                        <div class="mx-auto w-[120px] h-[120px] rounded-full flex items-center justify-center" style="background-color: ${color.code}; box-shadow: 0 0 25px 3px ${color.code};">
+                            <span class="text-3xl font-bold ${color.text}">${shape}</span>
+                        </div>
+                        <p class="text-center font-bold text-gray-800 mt-3 text-lg h-14 flex items-center justify-center">${sensoryProfileId}</p>
+                    </div>
+                    <div class="mt-4 space-y-2">
+                        <h4 class="font-bold text-center text-gray-600 mt-6 mb-3 border-t pt-4">마음의 결 성향</h4>
+                        ${Object.keys(triuneProfileText).map((cat, i) => `
+                            <div class="profile-item flex justify-between items-center bg-white/60 p-2 rounded-lg text-sm" style="animation-delay: ${0.3 + i*0.1}s;">
+                                <span class="font-semibold text-gray-500">${cat.split(' ')[1]}</span>
+                                <span class="font-bold text-gray-800">${triuneProfileText[cat]}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            });
+        }
+        
+        function renderComparisonResults() {
+            const user1Answers = userData[1].triuneAnswers;
+            const user2Answers = userData[2].triuneAnswers;
+            let totalScore = 0;
+            const resultsDetailsEl = document.getElementById('results-details');
+            resultsDetailsEl.innerHTML = '';
+            
+            Object.keys(user1Answers).forEach((category, i) => {
+                let score = 0;
+                for (let j = 0; j < user1Answers[category].length; j++) {
+                    if (user1Answers[category][j] === user2Answers[category][j]) score += 33.3;
+                }
+                score = Math.round(score);
+                totalScore += score;
+                
+                let matchTitle, matchColor;
+                if (score > 70) { matchTitle = '강한 연결고리'; matchColor = 'bg-green-500'; }
+                else if (score > 40) { matchTitle = '서로 보완적'; matchColor = 'bg-yellow-500'; }
+                else { matchTitle = '알아가는 과정'; matchColor = 'bg-gray-400'; }
+
+                resultsDetailsEl.innerHTML += `
+                    <div class="result-item" style="animation-delay: ${0.2 + i*0.2}s;">
+                        <div class="text-center mb-2">
+                            <h4 class="text-lg font-bold">${category}</h4>
+                            <p class="${matchColor.replace('bg-','text-')} font-semibold">${matchTitle}</p>
+                        </div>
+                         <div class="flex items-center justify-between text-sm text-gray-500 mb-1"><span>일치도</span><span>${score}%</span></div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="${matchColor} h-2.5 rounded-full" style="width: ${score}%;"></div></div>
+                    </div>
+                `;
+            });
+
+            const finalScore = Math.round(totalScore / 3);
+            let finalSummary;
+            if (finalScore > 70) { finalSummary = "강력한 끌림을 가진 두 분이네요! 서로의 세계를 깊이 이해하며 안정적인 관계를 만들어갈 수 있습니다."; }
+            else if (finalScore > 40) { finalSummary = "서로의 다름을 알아가는 재미가 있는 관계네요! 공통점은 키워나가고, 다른 점은 존중해준다면 누구보다 특별한 사이가 될 수 있습니다."; }
+            else { finalSummary = "쉽지 않은 여정이 될 수도 있지만, 그렇기에 더 큰 사랑을 배울 기회일지도 모릅니다. 서로를 향한 진심어린 노력이 빛을 발할 거예요."; }
+            
+            const color1 = getColor(userData[1].sensoryScores.color).code;
+            const color2 = getColor(userData[2].sensoryScores.color).code;
+            
+            document.getElementById('final-gauge-container').style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+            document.getElementById('final-score-text').textContent = `${finalScore}%`;
+            document.getElementById('final-summary-text').textContent = finalSummary;
+        }
+
+        startBtn.addEventListener('click', () => startTestForCurrentUser());
+        restartBtn.addEventListener('click', initializeTest);
+
+        initializeTest();
+    </script>
+</body>
+</html>
+
