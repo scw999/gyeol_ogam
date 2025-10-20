@@ -121,29 +121,129 @@
 
     <script>
         const questions = [
-            // Triune Brain Questions (9 questions)
-            { type: 'triune', category: '🔥 본능의 결', text: '당신에게 더 기분 좋은 휴일은 어떤 모습인가요?', answers: [{ text: '정해진 계획 없이, 집에서 편안하게 함께 뒹굴거리는 하루 🛋️', type: 'A' }, { text: '아침부터 맛집과 카페를 찾아다니는, 활기차고 새로운 하루 🏃‍♀️', type: 'B' }] },
-            { type: 'triune', category: '🔥 본능의 결', text: '연인과의 스킨십에서 더 중요하게 생각하는 것은 무엇인가요?', answers: [{ text: '일상 속에서 툭 건네는 편안한 접촉 🥰', type: 'A' }, { text: '분위기 있는 특별한 날, 깊이 집중하는 순간 ✨', type: 'B' }] },
-            { type: 'triune', category: '🔥 본능의 결', text: '다툼 후, 당신의 마음이 더 빨리 풀리는 순간은 언제인가요?', answers: [{ text: '말없이 옆에 다가와 등을 토닥여주거나 손을 잡아줄 때 🤝', type: 'A' }, { text: '무엇을 잘못했는지 차분하게 설명하고 논리적으로 사과할 때 📝', type: 'B' }] },
-            { type: 'triune', category: '❤️ 공감의 결', text: '힘든 하루를 보낸 당신에게 연인이 해주었으면 하는 행동은?', answers: [{ text: '"힘들었겠다"라며 내 감정을 온전히 들어주는 것 👂', type: 'A' }, { text: '기운 낼 수 있도록 맛있는 음식을 사주거나 재밌는 영화를 보여주는 것 🎬', type: 'B' }] },
-            { type: 'triune', category: '❤️ 공감의 결', text: '당신이 생각하는 이상적인 \'대화\'는 어떤 모습인가요?', answers: [{ text: '서로의 사소한 감정이나 그날 있었던 일을 공유하는 시간 💬', type: 'A' }, { text: '공통의 관심사에 대해 깊이 파고들거나 새로운 지식을 나누는 시간 📚', type: 'B' }] },
-            { type: 'triune', category: '❤️ 공감의 결', text: '연인에게 서운함을 표현할 때, 당신은 어떻게 행동하나요?', answers: [{ text: '감정이 상한 티를 내거나 표정으로 먼저 보여주며 상대가 알아주길 바란다. 😔', type: 'A' }, { text: '마음을 가다듬고, 내가 왜 서운했는지 차분하게 말로 설명한다.🗣️', type: 'B' }] },
-            { type: 'triune', category: '🧭 지향의 결', text: '두 사람의 미래를 위해 더 중요하다고 생각하는 것은?', answers: [{ text: '각자의 커리어 성장과 목표 달성을 서로 지지해주는 것 🚀', type: 'A' }, { text: '함께 여행하고 추억을 쌓으며 현재의 행복을 만끽하는 것 ✈️', type: 'B' }] },
-            { type: 'triune', category: '🧭 지향의 결', text: '연인과 의견 충돌이 생겼을 때, 선호하는 해결 방식은?', answers: [{ text: '논리적인 근거를 대며 가장 합리적인 해결책을 찾는다. ⚖️', type: 'A' }, { text: '감정을 가라앉히고, 서로 조금씩 양보해서 타협점을 찾는다. 🕊️', type: 'B' }] },
-            { type: 'triune', category: '🧭 지향의 결', text: '당신이 연인을 \'존경\'하게 되는 순간은 언제인가요?', answers: [{ text: '자신의 분야에서 전문성을 보이며 똑똑한 모습을 보여줄 때 👩‍🏫', type: 'A' }, { text: '다른 사람을 배려하고 따뜻한 마음으로 주변을 챙기는 모습을 볼 때 💖', type: 'B' }] },
+            // Triune Brain Questions (9 questions, 4 options each)
+            { type: 'triune', category: '🔥 본능의 결', text: '당신에게 더 기분 좋은 휴일은 어떤 모습인가요?', answers: [
+                { text: '집에서 편안하게 함께 뒹굴거리는 하루 🛋️', type: 'A' }, 
+                { text: '익숙한 동네에서 조용히 산책하는 하루 🚶‍♂️', type: 'A' },
+                { text: '새로운 맛집과 카페를 찾아다니는 하루 🏃‍♀️', type: 'B' },
+                { text: '액티비티나 스포츠를 즐기는 활기찬 하루 🧗', type: 'B' }
+            ] },
+            { type: 'triune', category: '🔥 본능의 결', text: '연인과의 스킨십에서 더 중요하게 생각하는 것은 무엇인가요?', answers: [
+                { text: '일상 속에서 툭 건네는 편안한 접촉 🥰', type: 'A' }, 
+                { text: '포근하게 안겨 있을 때의 안정감 🫂', type: 'A' },
+                { text: '분위기 있는 특별한 날, 깊이 집중하는 순간 ✨', type: 'B' },
+                { text: '장난스럽고 유쾌한 스킨십  playfully 😜', type: 'B' }
+            ] },
+            { type: 'triune', category: '🔥 본능의 결', text: '다툼 후, 당신의 마음이 더 빨리 풀리는 순간은 언제인가요?', answers: [
+                { text: '말없이 옆에 다가와 등을 토닥여줄 때 🤝', type: 'A' },
+                { text: '따뜻한 음식을 만들어주며 마음을 표현할 때 🍜', type: 'A' },
+                { text: '무엇을 잘못했는지 논리적으로 사과할 때 📝', type: 'B' },
+                { text: '재치 있는 농담으로 어색한 분위기를 풀어줄 때 😂', type: 'B' }
+            ] },
+            { type: 'triune', category: '❤️ 공감의 결', text: '힘든 하루를 보낸 당신에게 연인이 해주었으면 하는 행동은?', answers: [
+                { text: '"힘들었겠다"라며 내 감정을 온전히 들어주는 것 👂', type: 'A' },
+                { text: '판단 없이 그저 내 편이 되어주는 것 👍', type: 'A' },
+                { text: '문제 해결을 위한 현실적인 조언을 해주는 것 💡', type: 'B' },
+                { text: '기분 전환을 위해 맛있는 음식을 사주는 것 🎬', type: 'B' }
+            ] },
+            { type: 'triune', category: '❤️ 공감의 결', text: '당신이 생각하는 이상적인 \'대화\'는 어떤 모습인가요?', answers: [
+                { text: '서로의 사소한 감정이나 그날 일을 공유하는 시간 💬', type: 'A' },
+                { text: '말하지 않아도 서로의 마음을 알아주는 교감의 시간 텔레파시', type: 'A' },
+                { text: '공통의 관심사에 대해 깊이 파고드는 지적인 시간 📚', type: 'B' },
+                { text: '미래에 대한 구체적인 계획을 함께 세우는 시간 🗺️', type: 'B' }
+            ] },
+            { type: 'triune', category: '❤️ 공감의 결', text: '연인에게 서운함을 표현할 때, 당신은 어떻게 행동하나요?', answers: [
+                { text: '표정이나 행동으로 먼저 보여주며 알아주길 바란다 😔', type: 'A' },
+                { text: '서운한 감정을 솔직하게 털어놓으며 위로받고 싶어 한다 😢', type: 'A' },
+                { text: '마음을 가다듬고, 내가 왜 서운했는지 차분하게 설명한다 🗣️', type: 'B' },
+                { text: '갈등을 피하기 위해 일단 혼자 삭히고 나중에 얘기한다 🤐', type: 'B' }
+            ] },
+            { type: 'triune', category: '🧭 지향의 결', text: '두 사람의 미래를 위해 더 중요하다고 생각하는 것은?', answers: [
+                { text: '각자의 커리어 성장과 목표 달성을 서로 지지해주는 것 🚀', type: 'A' },
+                { text: '안정적인 자산을 함께 모으고 계획하는 것 💰', type: 'A' },
+                { text: '함께 여행하고 추억을 쌓으며 현재의 행복을 만끽하는 것 ✈️', type: 'B' },
+                { text: '같은 취미를 공유하며 즐거운 시간을 보내는 것 🎨', type: 'B' }
+            ] },
+            { type: 'triune', category: '🧭 지향의 결', text: '연인과 의견 충돌이 생겼을 때, 선호하는 해결 방식은?', answers: [
+                { text: '논리적인 근거를 대며 가장 합리적인 해결책을 찾는다 ⚖️', type: 'A' },
+                { text: '객관적인 데이터를 찾아보고 올바른 결정을 내린다 📊', type: 'A' },
+                { text: '상대방의 감정을 먼저 살피고 기분이 상하지 않게 타협한다 🕊️', type: 'B' },
+                { text: '일단 시간을 갖고 각자 생각한 뒤 다시 대화한다 ⏳', type: 'B' }
+            ] },
+            { type: 'triune', category: '🧭 지향의 결', text: '당신이 연인을 \'존경\'하게 되는 순간은 언제인가요?', answers: [
+                { text: '자신의 분야에서 전문성을 보이며 똑똑한 모습을 보여줄 때 👩‍🏫', type: 'A' },
+                { text: '어려운 상황에서도 이성적이고 침착함을 잃지 않을 때 🧠', type: 'A' },
+                { text: '다른 사람을 배려하고 따뜻한 마음으로 주변을 챙길 때 💖', type: 'B' },
+                { text: '자신의 신념을 지키며 묵묵히 나아가는 모습을 볼 때 🌳', type: 'B' }
+            ] },
             
-            // Abstract Sensory Questions (11 questions)
-            { type: 'sensory', text: "당신에게 '집'이란 어떤 의미에 가장 가깝나요?", answers: [ { text: "몸과 마음이 편히 쉬는 아늑한 안식처", scores: { temperature: 3, texture: 3, scent: 1 } }, { text: "나의 개성과 취향이 담긴 효율적인 공간", scores: { texture: -3, shape: -3, color: -1 } }, { text: "친구들과 즐거운 시간을 보내는 활기찬 베이스캠프", scores: { taste: 3, color: 3, shape: 2 } } ] },
-            { type: 'sensory', text: "오래된 책방에 들어섰을 때, 당신의 마음을 끄는 것은?", answers: [ { text: "은은하게 퍼지는 낡은 종이와 잉크의 냄새", scores: { scent: -3, temperature: 1, color: -2 } }, { text: "손끝으로 느껴지는 책들의 다양한 질감과 무게", scores: { texture: -2, shape: -1 } }, { text: "예상치 못한 구절을 발견하는 지적인 즐거움", scores: { taste: -2, shape: -2 } } ] },
-            { type: 'sensory', text: "당신이 선호하는 여행 스타일은 무엇인가요?", answers: [ { text: "아무것도 하지 않을 자유, 모든 것이 갖춰진 휴양지에서의 휴식", scores: { texture: 3, temperature: 2, scent: 2 } }, { text: "새로운 풍경과 문화를 온몸으로 느끼는 배낭여행", scores: { taste: 2, color: 3, temperature: -1 } }, { text: "박물관과 미술관을 돌며 지식을 쌓는 도시 여행", scores: { shape: -3, texture: -2, scent: -1 } } ] },
-            { type: 'sensory', text: "당신의 플레이리스트에서 가장 많은 비중을 차지하는 음악은?", answers: [ { text: "마음을 차분하게 만드는 연주곡이나 자연의 소리", scores: { scent: 3, shape: 2, temperature: -2 } }, { text: "가사가 마음에 와닿는 감성적인 인디 음악", scores: { color: -1, texture: 1, taste: 1 } }, { text: "심장을 뛰게 하는 강렬한 비트의 댄스 음악", scores: { color: 3, taste: 2, texture: -2 } } ] },
-            { type: 'sensory', text: "친한 친구의 생일 선물을 고를 때, 당신의 기준은?", answers: [ { text: "오랫동안 사용할 수 있는 실용적이고 견고한 물건", scores: { shape: -3, texture: -3 } }, { text: "함께 나눌 수 있는 맛있는 케이크나 와인", scores: { taste: 3, temperature: 1, color: 2 } }, { text: "우리의 추억이 담긴, 세상에 하나뿐인 선물", scores: { texture: 3, scent: 2, shape: 3 } } ] },
-            { type: 'sensory', text: "어려운 문제에 부딪혔을 때, 당신이 먼저 하는 행동은?", answers: [ { text: "가능한 모든 정보를 수집하고 논리적으로 분석한다.", scores: { shape: -2, texture: -2, color: -3 } }, { text: "직감을 믿고 과감하게 해결책을 시도해본다.", scores: { taste: 2, color: 2 } }, { text: "다른 사람에게 조언을 구하며 함께 방법을 찾는다.", scores: { temperature: 2, texture: 2 } } ] },
-            { type: 'sensory', text: "당신이 생각하는 '아름다움'이란 무엇에 가깝나요?", answers: [ { text: "정교하게 계산된 완벽한 균형과 조화", scores: { shape: -3, color: -2 } }, { text: "자연 그대로의 거칠고 예측 불가능한 모습", scores: { scent: 3, taste: -1, texture: -1 } }, { text: "사람들 사이의 따뜻한 애정과 유대감", scores: { temperature: 3, texture: 3, color: 1 } } ] },
-            { type: 'sensory', text: "당신이 가장 좋아하는 계절의 순간은?", answers: [ { text: "따스한 봄볕 아래 꽃들이 만개하는 모습", scores: { temperature: 2, color: 2, scent: 3, texture: 1 } }, { text: "뜨거운 여름날, 시원한 계곡물에 발을 담그는 순간", scores: { temperature: -3, taste: 2, color: 1 } }, { text: "고요한 겨울밤, 창밖으로 함박눈이 내리는 풍경", scores: { texture: 2, shape: 2, color: -1 } } ] },
-            { type: 'sensory', text: "당신에게 '성공'이란 어떤 맛에 가깝나요?", answers: [ { text: "오랜 노력 끝에 맛보는 달콤한 과일", scores: { taste: 3, color: 2 } }, { text: "경쟁에서 승리한 뒤 마시는 톡 쏘는 샴페인", scores: { taste: 2, temperature: -2 } }, { text: "깊은 성찰 끝에 얻은 쌉쌀한 깨달음", scores: { taste: -2, color: -3 } } ] },
-            { type: 'sensory', text: "당신이 동화 속 주인공이 된다면, 어떤 역할을 맡고 싶나요?", answers: [ { text: "지혜로운 마법사나 숲속의 현자", scores: { shape: -2, scent: -3, texture: -1 } }, { text: "용감하게 모험을 떠나는 용사나 탐험가", scores: { texture: -3, taste: 2, color: 3 } }, { text: "따뜻한 마음으로 모두를 돌보는 평화로운 마을의 주민", scores: { texture: 3, temperature: 3, scent: 1 } } ] },
-            { type: 'sensory', text: "당신이 무인도에 단 하나의 물건을 가져갈 수 있다면?", answers: [ { text: "수만 가지 이야기를 담고 있는 두꺼운 책 한 권", scores: { shape: -3, taste: -1 } }, { text: "아름다운 음악을 계속 들을 수 있는 악기 하나", scores: { texture: 2, color: 1 } }, { text: "실용적으로 생존에 도움이 될 잘 만든 칼 한 자루", scores: { texture: -3, shape: -2 } } ] }
+            // Abstract Sensory Questions (11 questions, 4 options each)
+             { type: 'sensory', text: "당신에게 '집'이란 어떤 의미에 가장 가깝나요?", answers: [ 
+                { text: "푹신한 소파와 부드러운 카펫이 깔린 아늑한 공간", scores: { texture: 4, temperature: 1, scent: 1 } }, 
+                { text: "필요한 물건만 깔끔하게 정돈된 미니멀한 공간", scores: { texture: -3, shape: -4, color: -2 } }, 
+                { text: "햇살이 잘 들어오는 창가에서 식물을 키우는 공간", scores: { scent: 3, color: 2, temperature: 2 } },
+                { text: "언제든 친구들을 불러 함께 요리하고 즐길 수 있는 열린 공간", scores: { taste: 3, color: 3, temperature: 1 } } 
+            ] },
+            { type: 'sensory', text: "오래된 책방에 들어섰을 때, 당신의 마음을 끄는 것은?", answers: [ 
+                { text: "은은하게 퍼지는 낡은 종이와 잉크의 냄새", scores: { scent: -3, color: -2, temperature: 1 } }, 
+                { text: "손끝으로 느껴지는 책들의 다양한 질감과 무게", scores: { texture: -2, shape: -1, scent: -1 } }, 
+                { text: "고요한 분위기 속에서 책에 집중하는 사람들", scores: { temperature: -2, shape: -3 } },
+                { text: "우연히 발견한 희귀한 초판본이나 작가의 흔적", scores: { taste: -2, color: -3 } }
+            ] },
+            { type: 'sensory', text: "당신이 선호하는 여행 스타일은 무엇인가요?", answers: [ 
+                { text: "아무것도 하지 않을 자유, 모든 것이 갖춰진 휴양지에서의 휴식", scores: { texture: 3, temperature: 2, scent: 2 } }, 
+                { text: "새로운 풍경과 문화를 온몸으로 느끼는 배낭여행", scores: { taste: 2, color: 3, temperature: -1 } }, 
+                { text: "박물관과 미술관을 돌며 지식을 쌓는 도시 여행", scores: { shape: -3, texture: -2, scent: -1 } },
+                { text: "익숙한 곳을 다시 찾아 편안함과 안정감을 느끼는 여행", scores: { temperature: 3, texture: 2 } }
+            ] },
+            { type: 'sensory', text: "당신의 플레이리스트에서 가장 많은 비중을 차지하는 음악은?", answers: [ 
+                { text: "마음을 차분하게 만드는 연주곡이나 자연의 소리", scores: { scent: 3, shape: 2, temperature: -2 } }, 
+                { text: "가사가 마음에 와닿는 감성적인 인디 음악", scores: { color: -1, texture: 1, taste: 1 } }, 
+                { text: "심장을 뛰게 하는 강렬한 비트의 댄스 음악", scores: { color: 3, taste: 2, texture: -2 } },
+                { text: "정교한 연주와 구성이 돋보이는 클래식 음악", scores: { shape: -4, texture: -3 } }
+            ] },
+            { type: 'sensory', text: "친한 친구의 생일 선물을 고를 때, 당신의 기준은?", answers: [ 
+                { text: "오랫동안 사용할 수 있는 실용적이고 견고한 물건", scores: { shape: -3, texture: -3 } }, 
+                { text: "함께 나눌 수 있는 맛있는 케이크나 와인", scores: { taste: 3, color: 2, temperature: 1 } }, 
+                { text: "우리의 추억이 담긴, 세상에 하나뿐인 선물", scores: { texture: 3, scent: 2, shape: 3 } },
+                { text: "상대방의 취향을 저격할 독특하고 재미있는 아이템", scores: { taste: 2, color: 3, shape: 1 } }
+            ] },
+            { type: 'sensory', text: "어려운 문제에 부딪혔을 때, 당신이 먼저 하는 행동은?", answers: [ 
+                { text: "가능한 모든 정보를 수집하고 논리적으로 분석한다.", scores: { shape: -2, texture: -2, color: -3 } }, 
+                { text: "직감을 믿고 과감하게 해결책을 시도해본다.", scores: { taste: 2, color: 2, temperature: 1 } }, 
+                { text: "다른 사람에게 조언을 구하며 함께 방법을 찾는다.", scores: { temperature: 2, texture: 2 } },
+                { text: "잠시 문제에서 벗어나 산책을 하거나 다른 생각을 한다.", scores: { scent: 2, shape: 2, temperature: -1 } }
+            ] },
+            { type: 'sensory', text: "당신이 생각하는 '아름다움'이란 무엇에 가깝나요?", answers: [ 
+                { text: "정교하게 계산된 완벽한 균형과 조화", scores: { shape: -3, color: -2 } }, 
+                { text: "자연 그대로의 거칠고 예측 불가능한 모습", scores: { scent: 3, taste: -1, texture: -1 } }, 
+                { text: "사람들 사이의 따뜻한 애정과 유대감", scores: { temperature: 3, color: 1, texture: 2 } },
+                { text: "오랜 시간을 견뎌낸 낡고 희미한 것들의 흔적", scores: { scent: -2, texture: -1, color: -3 } }
+            ] },
+            { type: 'sensory', text: "당신이 가장 좋아하는 계절의 순간은?", answers: [ 
+                { text: "따스한 봄볕 아래 꽃들이 만개하는 모습", scores: { temperature: 2, color: 2, scent: 3, texture: 1 } }, 
+                { text: "뜨거운 여름날, 시원한 계곡물에 발을 담그는 순간", scores: { temperature: -3, taste: 2, color: 1 } },
+                { text: "높고 푸른 가을 하늘 아래, 낙엽을 밟는 소리", scores: { texture: -2, scent: -1, color: 1 } },
+                { text: "고요한 겨울밤, 창밖으로 함박눈이 내리는 풍경", scores: { texture: 2, shape: 2, color: -1, temperature: -1 } } 
+            ] },
+            { type: 'sensory', text: "당신에게 '성공'이란 어떤 맛에 가깝나요?", answers: [ 
+                { text: "오랜 노력 끝에 맛보는 달콤한 과일", scores: { taste: 3, color: 2 } }, 
+                { text: "경쟁에서 승리한 뒤 마시는 톡 쏘는 샴페인", scores: { taste: 2, temperature: -2 } }, 
+                { text: "깊은 성찰 끝에 얻은 쌉쌀한 깨달음", scores: { taste: -2, color: -3 } },
+                { text: "함께 고생한 동료들과 나누는 담백한 집밥", scores: { taste: 1, temperature: 3, texture: 2 } }
+            ] },
+            { type: 'sensory', text: "당신이 동화 속 주인공이 된다면, 어떤 역할을 맡고 싶나요?", answers: [ 
+                { text: "지혜로운 마법사나 숲속의 현자", scores: { shape: -2, scent: -3, texture: -1 } }, 
+                { text: "용감하게 모험을 떠나는 용사나 탐험가", scores: { texture: -3, taste: 2, color: 3 } }, 
+                { text: "따뜻한 마음으로 모두를 돌보는 평화로운 마을의 주민", scores: { texture: 3, temperature: 3, scent: 1 } },
+                { text: "재치와 기지로 위기를 극복하는 수수께끼 같은 인물", scores: { shape: 1, taste: 1, color: -1 } }
+            ] },
+            { type: 'sensory', text: "당신이 무인도에 단 하나의 물건을 가져갈 수 있다면?", answers: [ 
+                { text: "수만 가지 이야기를 담고 있는 두꺼운 책 한 권", scores: { shape: -3, taste: -1 } }, 
+                { text: "아름다운 음악을 계속 들을 수 있는 악기 하나", scores: { texture: 2, color: 1, scent: 2 } }, 
+                { text: "실용적으로 생존에 도움이 될 잘 만든 칼 한 자루", scores: { texture: -3, shape: -2, temperature: -1 } },
+                { text: "소중한 사람의 사진이 담긴 펜던트", scores: { temperature: 3, texture: 1 } }
+            ] }
         ];
         
         let currentUser = 1; 
@@ -155,8 +255,8 @@
             color: {
                 vivid: { name: "선명한 다홍색", code: "#f97316", text: "text-white" },
                 bright: { name: "활기찬 노란색", code: "#facc15", text: "text-gray-800" },
-                rose: { name: "따스한 장미색", code: "#fb7185", text: "text-white" },
-                sand: { name: "따뜻한 모래색", code: "#f59e0b", text: "text-gray-800" },
+                rose: { name: "화사한 장미색", code: "#fb7185", text: "text-white" },
+                sand: { name: "포근한 모래색", code: "#f59e0b", text: "text-gray-800" },
                 soft: { name: "부드러운 연두색", code: "#a3e635", text: "text-gray-800" },
                 calm: { name: "차분한 하늘색", code: "#60a5fa", text: "text-white" },
                 lavender: { name: "은은한 라벤더", code: "#8b5cf6", text: "text-white" },
@@ -451,6 +551,6 @@
 
         initializeTest();
     </script>
-</body> 
+</body>
 </html>
 
